@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="22%" r="105%">
+      <stop offset="0%" stop-color="#26489E"/>
+      <stop offset="38%" stop-color="#132652"/>
+      <stop offset="72%" stop-color="#0A1226"/>
+      <stop offset="100%" stop-color="#060A16"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="8%" y1="4%" x2="92%" y2="96%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#D8E7FF"/>
+      <stop offset="100%" stop-color="#74A9FF"/>
+    </linearGradient>
+    <linearGradient id="bud" x1="10%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0%" stop-color="#8FE3FF"/>
+      <stop offset="45%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <g transform="translate(0.7,1.1)" opacity="0.42">
+    <path fill="#03060F" d="M77.84,64.68 A27,27 0 1 1 77.84,39.32 L68.57,44.25 A16.5,16.5 0 1 0 68.57,59.75 Z"/>
+  </g>
+  <path fill="url(#ring)" d="M77.84,64.68 A27,27 0 1 1 77.84,39.32 L68.57,44.25 A16.5,16.5 0 1 0 68.57,59.75 Z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"
+        d="M33.2,36.2 A25.6,25.6 0 0 1 41.5,28.6"/>
+  <g transform="translate(0.6,1.2)" opacity="0.4">
+    <circle cx="79.9" cy="52" r="8.4" fill="#03060F"/>
+  </g>
+  <circle cx="79.9" cy="52" r="8.4" fill="url(#bud)"/>
+  <path fill="none" stroke="#0A1226" stroke-opacity="0.30" stroke-width="1.5" stroke-linecap="round" d="M74.6,46.4 A9.6,9.6 0 0 1 85.2,46.1"/>
+  <circle cx="76.6" cy="48.7" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+</svg>

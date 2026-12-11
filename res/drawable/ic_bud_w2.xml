@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="27dp" android:height="34dp"
+    android:viewportWidth="27" android:viewportHeight="34">
+  <path android:fillColor="@color/widget_bud_body" android:pathData="M13.5,2.6 c5.6,0 10.2,4.5 10.2,10.1 0,3.5 -1.8,6.5 -4.5,8.3 l-2.3,10.6 c-0.25,1.15 -1.25,1.95 -2.4,1.95 h-2.0 c-1.15,0 -2.15,-0.8 -2.4,-1.95 l-2.3,-10.6 C5.1,19.2 3.3,16.2 3.3,12.7 3.3,7.1 7.9,2.6 13.5,2.6 z"/>
+  <clip-path android:pathData="M13.5,2.6 c5.6,0 10.2,4.5 10.2,10.1 0,3.5 -1.8,6.5 -4.5,8.3 l-2.3,10.6 c-0.25,1.15 -1.25,1.95 -2.4,1.95 h-2.0 c-1.15,0 -2.15,-0.8 -2.4,-1.95 l-2.3,-10.6 C5.1,19.2 3.3,16.2 3.3,12.7 3.3,7.1 7.9,2.6 13.5,2.6 z"/>
+  <path android:fillColor="@color/widget_bud_fill_worn" android:pathData="M0,17 h27 v34 h-27 z"/>
+</vector>

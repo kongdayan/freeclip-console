@@ -1,0 +1,17 @@
+# Build output
+build/
+*.apk
+*.idsig
+*.zip.sha256
+
+# Signing material — never commit
+debug.p12
+*.jks
+*.keystore
+keygen.log
+
+# Tooling / OS
+.DS_Store
+.idea/
+*.iml
+local.properties

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_bg">#141E33</color>
+    <color name="widget_stroke">#243352</color>
+    <color name="widget_text">#E8EEF9</color>
+    <color name="widget_muted">#93A4BF</color>
+    <color name="widget_accent">#7FB2FF</color>
+    <color name="widget_ok">#34D399</color>
+    <color name="widget_track">#223050</color>
+
+    <color name="widget_bud_body">#24314D</color>
+    <color name="widget_bud_fill_worn">#7FB2FF</color>
+    <color name="widget_bud_fill_idle">#56698A</color>
+</resources>
