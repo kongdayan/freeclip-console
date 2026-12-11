@@ -47,6 +47,10 @@ manual `stopVUI` / `TTS_START` / `TTS_END`, protocol log.
 home-screen widget shows illustrated battery gauges (liquid-fill earbuds and case) at three
 responsive sizes, and the ongoing notification mirrors live streaming level.
 
+**Keep-alive helper** — the Tools tab checks whether the app is exempt from battery
+optimisation and offers two shortcuts: the system "don't optimise" dialog, and the OEM
+startup manager (Honor / Huawei auto-launch list). No root required.
+
 | Light | Dark |
 |---|---|
 | ![light](art/screenshot_light.png) | ![dark](art/screenshot_dark.png) |
@@ -81,8 +85,18 @@ Pair the earbuds with the phone first. The app finds any bonded device whose nam
 `FreeClip` and opens both channels to it.
 
 - `minSdk` 31, `targetSdk` 35.
-- Background monitoring uses a `connectedDevice` foreground service; on aggressive OEM
-  power managers you may need to exempt the app from battery optimisation.
+- Background monitoring uses a `connectedDevice` foreground service. On aggressive OEM
+  power managers (Honor, Huawei, Xiaomi…) the app gets frozen a few seconds after it leaves
+  the foreground unless it is exempt from battery optimisation — the **Tools → 后台保活**
+  card does this without root. From a shell you can also do it directly:
+
+  ```bash
+  cmd deviceidle whitelist +app.freeclip.console
+  cmd appops set app.freeclip.console RUN_ANY_IN_BACKGROUND allow
+  am set-standby-bucket app.freeclip.console active
+  ```
+
+  Symptom when it is missing, in `logcat`: `SWAP_SCENE: ... FREEZE app: app.freeclip.console`.
 - The widget is resizable: 2×2 (battery only), 4×2 (standard), 4×3+ (large, with wear state).
 
 ## CI / releases

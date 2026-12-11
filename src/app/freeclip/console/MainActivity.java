@@ -10,6 +10,7 @@ import android.content.res.ColorStateList;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.provider.Settings;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -50,6 +51,7 @@ public class MainActivity extends Activity implements BluetoothController.Listen
  private LinearLayout bondedListContainer;
 
  // Tools & A5 views
+ private TextView tvBatteryStatus;
  private TextView tvLangInfo, tvA5Status, tvA5Meter, tvLog, btnConnA5;
  private ProgressBar pbA5Level;
  private final ArrayDeque<String> logLines = new ArrayDeque<>();
@@ -519,6 +521,40 @@ public class MainActivity extends Activity implements BluetoothController.Listen
   c2.addView(a5Btns);
   p.addView(c2);
 
+  // --- Background keep-alive ---
+  LinearLayout ck = UiKit.card(this, "后台保活");
+  TextView kHint = new TextView(this);
+  kHint.setText("前台服务要在电池优化白名单里，熄屏后才不会被系统冻结；加入白名单不会明显增加耗电。"
+    + "荣耀/华为还需要在“应用启动管理”里把本应用改为手动管理并允许后台活动。");
+  kHint.setTextSize(12.5f);
+  kHint.setTextColor(UiKit.TEXT_SECONDARY);
+  kHint.setLineSpacing(dp(3), 1f);
+  ck.addView(kHint);
+
+  tvBatteryStatus = new TextView(this);
+  tvBatteryStatus.setTextSize(12.5f);
+  tvBatteryStatus.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+  tvBatteryStatus.setPadding(0, dp(10), 0, 0);
+  ck.addView(tvBatteryStatus);
+
+  LinearLayout kRow = new LinearLayout(this);
+  kRow.setOrientation(LinearLayout.HORIZONTAL);
+  kRow.setPadding(0, dp(12), 0, 0);
+  TextView bWhitelist = UiKit.pillButton(this, "加入白名单", UiKit.PRIMARY, UiKit.ON_PRIMARY,
+    v -> requestBatteryWhitelist());
+  TextView bAutostart = UiKit.pillButton(this, "启动管理", UiKit.SURFACE_TONAL, UiKit.TEXT_PRIMARY,
+    v -> openAutoStartSettings());
+  for (int i = 0; i < 2; i++) {
+   TextView b = i == 0 ? bWhitelist : bAutostart;
+   LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+   lp.setMargins(i == 0 ? 0 : dp(4), 0, i == 0 ? dp(4) : 0, 0);
+   b.setLayoutParams(lp);
+   kRow.addView(b);
+  }
+  ck.addView(kRow);
+  p.addView(ck);
+  refreshBatteryStatus();
+
   LinearLayout cw = UiKit.card(this, "桌面组件");
   TextView wHint = new TextView(this);
   wHint.setText("三档尺寸自适应：2×2（仅电量）/ 4×2（标准）/ 4×3+（大号，含佩戴态与收音电平）。拖动边缘即可缩放，跟随系统深色。");
@@ -590,6 +626,59 @@ public class MainActivity extends Activity implements BluetoothController.Listen
   p.addView(c3);
  }
 
+ /** True when the system already lets us run outside battery optimisation. */
+ private boolean ignoringBatteryOptimizations() {
+  PowerManager pm = getSystemService(PowerManager.class);
+  return pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+ }
+
+ private void refreshBatteryStatus() {
+  if (tvBatteryStatus == null) return;
+  boolean ok = ignoringBatteryOptimizations();
+  tvBatteryStatus.setText(ok
+    ? "● 已在电池优化白名单中"
+    : "○ 未加入白名单 — 熄屏后可能被系统冻结");
+  tvBatteryStatus.setTextColor(ok ? UiKit.SUCCESS : UiKit.WARN);
+ }
+
+ private void requestBatteryWhitelist() {
+  try {
+   startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+     Uri.parse("package:" + getPackageName())));
+  } catch (RuntimeException e) {
+   try {
+    startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+    Toast.makeText(this, "请在列表中把本应用设为“不限制”", Toast.LENGTH_LONG).show();
+   } catch (RuntimeException e2) {
+    Toast.makeText(this, "无法打开电池优化设置，请手动前往系统设置", Toast.LENGTH_LONG).show();
+   }
+  }
+ }
+
+ /** Honor / Huawei startup manager first, then the generic app-info page. */
+ private void openAutoStartSettings() {
+  String[][] candidates = {
+    {"com.hihonor.systemmanager", "com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+    {"com.hihonor.systemmanager", "com.hihonor.systemmanager.appcontrol.activity.StartupAppControlActivity"},
+    {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+  };
+  for (String[] c : candidates) {
+   try {
+    Intent i = new Intent().setComponent(new ComponentName(c[0], c[1]));
+    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    startActivity(i);
+    return;
+   } catch (RuntimeException ignored) { /* try the next one */ }
+  }
+  try {
+   startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+     Uri.parse("package:" + getPackageName())));
+   Toast.makeText(this, "请在“耗电管理”里允许后台活动", Toast.LENGTH_LONG).show();
+  } catch (RuntimeException e) {
+   Toast.makeText(this, "无法打开系统设置", Toast.LENGTH_LONG).show();
+  }
+ }
+
  private int cellDp(int cells) { return dp(cells * 66); }
 
  private void inflateWidgetPreview(FrameLayout frame, int layoutId) {
@@ -625,6 +714,7 @@ public class MainActivity extends Activity implements BluetoothController.Listen
 
  @Override protected void onResume() {
   super.onResume();
+  refreshBatteryStatus();
   // The service may have been toggled while we were away; re-adopt the shared controller.
   ctrl = Ctrl.get(this, this);
   renderState();
