@@ -1,5 +1,11 @@
 # FreeClip Console
 
+[![Release](https://github.com/kongdayan/freeclip-console/actions/workflows/release.yml/badge.svg)](https://github.com/kongdayan/freeclip-console/actions/workflows/release.yml)
+[![CI](https://github.com/kongdayan/freeclip-console/actions/workflows/ci.yml/badge.svg)](https://github.com/kongdayan/freeclip-console/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**[⬇ Download the latest APK](https://github.com/kongdayan/freeclip-console/releases/latest)**
+
 An independent Android console for **HUAWEI FreeClip 2** open-ear earbuds, plus the
 reverse-engineered protocol notes it was built from.
 
@@ -79,6 +85,27 @@ Pair the earbuds with the phone first. The app finds any bonded device whose nam
   power managers you may need to exempt the app from battery optimisation.
 - The widget is resizable: 2×2 (battery only), 4×2 (standard), 4×3+ (large, with wear state).
 
+## CI / releases
+
+| Workflow | Trigger | Output |
+|---|---|---|
+| `.github/workflows/ci.yml` | push to `main`, PR, manual | builds the APK, uploads it as a run artifact |
+| `.github/workflows/release.yml` | tag `v*`, manual | stamps the tag into `versionName`, uploads the APK + `.sha256`, publishes a GitHub release |
+
+Release signing uses the `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`,
+`RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` repository secrets. Without them the build
+still succeeds but falls back to a throwaway debug key, which cannot upgrade an existing
+install — fine for a smoke test, not for publishing.
+
+Cutting a release:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The `versionName` comes from the tag and `versionCode` from `git rev-list --count HEAD`,
+so neither has to be bumped by hand.
+
 ## Protocol documentation
 
 | Doc | Contents |
@@ -111,6 +138,10 @@ art/                         icon source + screenshots
 ```
 
 ## 中文说明
+
+> 已配置 GitHub Actions：推送 `v*` tag 自动打包并发布 Release（自动写入 versionName/versionCode，
+> 附带 sha256），推 `main` 走 CI 只出 artifact。签名密钥放在仓库 Secrets 里，缺失时回退到临时 debug 签名。
+
 
 这是一个独立实现的 FreeClip 2 控制台，同时复用两条私有蓝牙 SPP 通道：华为 `5A`（手势、
 佩戴、EQ、双设备、电量）与豆包 `A5`（能力协商、AAC 音频上行、VUI 起停控制）。不依赖任何
