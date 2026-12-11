@@ -10,7 +10,7 @@ It talks to the earbuds over two private Bluetooth SPP channels at the same time
 * **A5** — the Doubao voice channel: capability negotiation, continuous AAC uplink,
   VUI start/stop control.
 
-No vendor app required, no root, no third-party libraries. Pure Android SDK, ~55 KB APK.
+No vendor app required, no root, no third-party libraries. Pure Android SDK, ~85 KB APK.
 
 > **Disclaimer.** Unofficial and not affiliated with Huawei, HONOR or ByteDance. It was
 > written for interoperability with hardware the author owns, by observing traffic and
@@ -104,7 +104,7 @@ Short version of the interesting parts:
 ```
 AndroidManifest.xml
 build.sh                     aapt2 + javac + d8 + apksigner
-src/app/freeclip/console/    ~2.4k lines of Java, no dependencies
+src/app/freeclip/console/    2.5k lines of Java, no dependencies
 res/                         adaptive icon, widget layouts/drawables, theme
 docs/                        protocol specs and notes
 art/                         icon source + screenshots
@@ -114,7 +114,7 @@ art/                         icon source + screenshots
 
 这是一个独立实现的 FreeClip 2 控制台，同时复用两条私有蓝牙 SPP 通道：华为 `5A`（手势、
 佩戴、EQ、双设备、电量）与豆包 `A5`（能力协商、AAC 音频上行、VUI 起停控制）。不依赖任何
-官方 App，无需 root，纯 Android SDK 实现，APK 约 55 KB。
+官方 App，无需 root，纯 Android SDK 实现，APK 约 85 KB。
 
 支持：五页控制台、10 段自定义 EQ、桌面组件（2×2 / 4×2 / 4×3 自适应，耳塞液面式电量）、
 可选前台服务常驻监控（通知栏实时电平）、深色模式。
